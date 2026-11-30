@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibra — Авторизация</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #101014;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-box {
+            width: 90%;
+            max-width: 420px;
+            padding: 35px;
+            background: #1c1c24;
+            border: 1px solid #33333d;
+            border-radius: 18px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #a970ff;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            border-radius: 9px;
+            background: #292932;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #9255ed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #a875f5;
+        }
+
+        .switch {
+            margin-top: 20px;
+            text-align: center;
+            color: #b78cff;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 18px;
+            text-align: center;
+            color: #c6a7ff;
+            font-size: 14px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #999;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-box">
+
+    <div class="logo">▶ Vibra</div>
+
+    <h2 id="title">Вход в аккаунт</h2>
+
+    <form id="authForm">
+
+        <input
+            id="username"
+            type="text"
+            placeholder="Имя пользователя"
+            autocomplete="username"
+            hidden
+        >
+
+        <input
+            id="email"
+            type="email"
+            placeholder="Электронная почта"
+            required
+        >
+
+        <input
+            id="password"
+            type="password"
+            placeholder="Пароль (минимум 8 символов)"
+            minlength="8"
+            required
+        >
+
+        <button id="submitBtn" type="submit">
+            Войти
+        </button>
+
+    </form>
+
+    <div class="switch" id="switchMode">
+        Нет аккаунта? Зарегистрироваться
+    </div>
+
+    <div id="message" role="status"></div>
+
+    <a class="back" href="index.html">
+        ← Вернуться на главную
+    </a>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+
+</body>
+</html>

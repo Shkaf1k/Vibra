@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibra — смотри и делись видео</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101014;
+      color: white;
+    }
+    header {
+      padding: 18px 28px;
+      background: #191920;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo { color: #a970ff; font-size: 28px; font-weight: bold; }
+    input {
+      padding: 12px;
+      border: 1px solid #444;
+      border-radius: 9px;
+      background: #25252d;
+      color: white;
+      width: min(300px, 90vw);
+    }
+    main { padding: 28px; }
+    h1 { margin-top: 0; }
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .video {
+      background: #1c1c24;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .preview {
+      height: 145px;
+      background: linear-gradient(135deg, #5630a0, #17172a);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+    }
+    .info { padding: 14px; }
+    .info h3 { margin: 0 0 8px; }
+    .info p { color: #aaa; margin: 0; }
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #9255ed;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #a875f5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Vibra</div>
+    <input id="search" type="search" placeholder="Поиск видео...">
+  </header>
+
+  <main>
+    <h1>Популярные видео</h1>
+    <div class="videos" id="videos">
+      <article class="video">
+        <div class="preview">▶</div>
+        <div class="info">
+          <h3>Добро пожаловать в Vibra!</h3>
+          <p>Автор: Vibra</p>
+          <button onclick="like(this)">♡ Нравится</button>
+        </div>
+      </article>
+      <article class="video">
+        <div class="preview">▶</div>
+        <div class="info">
+          <h3>Первое видео</h3>
+          <p>Автор: Пользователь</p>
+          <button onclick="like(this)">♡ Нравится</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    function like(button) {
+      button.textContent =
+        button.textContent.includes("Нравится")
+          ? "♥ Понравилось"
+          : "♡ Нравится";
+    }
+
+    document.getElementById("search").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      document.querySelectorAll(".video").forEach(video => {
+        video.style.display =
+          video.innerText.toLowerCase().includes(query) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
